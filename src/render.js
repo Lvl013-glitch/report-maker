@@ -1,6 +1,6 @@
 /* ตัววาดหน้าเอกสาร 1920x1080: ใช้ชุดเดียวกันทั้งหน้าจอ PDF และ PowerPoint */
 const W=1920,H=1080,MX=56,FF='"IBM Plex Sans Thai","IBM Plex Sans JP",sans-serif';
-const THEMES={aka:['แดงชาด','#b7282e','#fbeeee'],kon:['กรมท่า','#1f3a6e','#edf1f8'],sumi:['ขาวดำ','#333333','#f1f1f1'],midori:['เขียวเข้ม','#1d6148','#ecf4f0'],navy:['น้ำเงินองค์กร','#002060','#dce8f7']};
+const THEMES={honda:['แดงฮอนด้า','#cc0000','#fdecec'],aka:['แดงชาด','#b7282e','#fbeeee'],kon:['กรมท่า','#1f3a6e','#edf1f8'],sumi:['ขาวดำ','#333333','#f1f1f1'],midori:['เขียวเข้ม','#1d6148','#ecf4f0'],navy:['น้ำเงินองค์กร','#002060','#dce8f7']};
 const SER=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],INK='#1a1a1a',GR='#5e5e5e',LN='#b9b9b9';
 const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
 const gseg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
