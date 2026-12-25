@@ -81,7 +81,7 @@ function layout(sl,i,P){const o=P.opt,[,ac,tint]=THEMES[o.theme]||THEMES.aka,b=P
   T('note',N(sl.note||''),MX+40,1000,1300,44,18,{color:GR,min:14});if(o.secret)T('meta','社外秘　เอกสารภายใน',W-MX-420,1010,420,34,20,{al:'right',color:ac,wt:600});
   return{E,warn}}
  let y=170,leadY=0;
- if(board){T('page',`${i+1} / ${n}`,W-MX-160,24,160,50,28,{wt:700,al:'right',va:'mid'});logo(MX,20,56);const lx=MX+(P.logo?236:0);T('meta',[b.org,b.dept].filter(Boolean).join('　'),lx,16,360,28,18,{color:GR,min:13});T('titleJa',sl.titleJa,lx,46,360,30,19,{color:GR,min:13});T('title',sl.title,480,14,W-960,68,42,{wt:700,va:'mid',al:'center',min:24,lh:1.15});R(0,90,W,5,ac);y=114;if(sl.lead)leadY=946}
+ if(board){T('page',`${i+1} / ${n}`,W-MX-160,24,160,50,28,{wt:700,al:'right',va:'mid'});logo(MX,20,56);const lx=MX+(P.logo?236:0);T('meta',[b.org,b.dept].filter(Boolean).join('　'),lx,16,360,28,18,{color:GR,min:13});T('titleJa',sl.titleJa,lx,46,360,30,19,{color:GR,min:13});T('title',sl.title,480,14,W-960,68,42,{wt:700,va:'mid',al:'center',min:24,lh:1.15});R(0,90,W,5,ac);y=114;if(sl.lead)leadY=sl.lead2?920:946}
  else{ page();logo(MX,26,48);T('meta',[b.org,b.dept].filter(Boolean).join('　'),MX+(P.logo?206:0),34,900,32,20,{color:GR,min:16});T('meta',b.date,W-MX-450,34,300,32,20,{color:GR,al:'right'});
  R(MX,96,14,44,ac);const jw=sl.titleJa?Math.min(520,mw(sl.titleJa,24,400)+10):0;
  T('title',sl.title,MX+30,84,W-2*MX-50-jw,66,42,{wt:700,va:'mid',min:26,lh:1.2});T('titleJa',sl.titleJa,W-MX-jw,100,jw,40,24,{al:'right',color:GR});
@@ -95,14 +95,15 @@ function layout(sl,i,P){const o=P.opt,[,ac,tint]=THEMES[o.theme]||THEMES.aka,b=P
  if(top.length){const kh=Math.min(156,(bot-y)*.3);top.forEach(q=>{const hh=kh+(q[0].heading?52:0);block(q,x,y,w,hh);y+=hh+20})}
  if(end.length){const eh=74;[...end].reverse().forEach(q=>{bot-=eh;block(q,x,bot,w,eh);bot-=18})}
  const h=bot-y,m=mid.length,g=36;
- if(m===1)block(mid[0],x,y,w,h);
+ if(sl.arr==='bca'&&m>3){const hh=h*.58,cw=(w-2*g)/3,rest=mid.slice(3),y2=y+hh+22,h2=h-hh-22;mid.slice(0,3).forEach((q,j)=>{block(q,x+j*(cw+g),y,cw,hh);if(j<2)E.push({t:'poly',c:ac,pts:[[x+(j+1)*cw+j*g+9,y+hh/2-16],[x+(j+1)*cw+j*g+27,y+hh/2],[x+(j+1)*cw+j*g+9,y+hh/2+16]]})});const f=rest.map(q=>q[0].type==='gantt'?1.8:1),s=f.reduce((a,q)=>a+q,0);let X=x;rest.forEach((q,j)=>{const ww=(w-g*(rest.length-1))*f[j]/s;block(q,X,y2,ww,h2);X+=ww+g})}
+ else if(m===1)block(mid[0],x,y,w,h);
  else if(m){const wide=w>1000&&!mid.some(q=>q[0].type==='gantt')||m>3,f=mid.filter(q=>q[0].type==='flow'&&w/((q[0].steps||[]).length||1)>200);
   if(m===2&&f.length===1){const o2=mid.find(q=>q!==f[0]),fh=Math.min(h*.45,320),first=mid[0]===f[0];block(f[0],x,first?y:y+h-fh,w,fh);block(o2,x,first?y+fh+20:y,w,h-fh-20)}
   else if(!wide){const hh=(h-(m-1)*20)/m;mid.forEach((q,j)=>block(q,x,y+j*(hh+20),w,hh))}
   else{const r=sl.ratio||50,lw=(w-g)*r/100,rw=w-g-lw,left=m===2?[mid[0]]:m===3?[mid[0]]:mid.filter((_,j)=>j%2===0),right=mid.filter(q=>!left.includes(q));const col=(a,X,ww)=>{const hh=(h-(a.length-1)*20)/a.length;a.forEach((q,j)=>block(q,X,y+j*(hh+20),ww,hh))};col(left,x,lw);col(right,x+lw+g,rw)}}
  const used=E.some(e=>e.t==='text'&&/▲\d/.test(e.text)||e.t==='table'&&e.rows.some(r=>r.some(c=>/▲\d/.test(c)))||e.t==='chart'&&o.tri&&e.b.series.some(s=>s.values.some(v=>v<0)));if(used)foot.unshift(lb(o,13));
  if(E.some(e=>e.t==='table'&&e.rows.some(r=>r.some(c=>/^[◎×]$/.test(String(c).trim())))||o.scale!=='ach'&&e.t==='table'&&e.rows.some(r=>r.some(c=>/^△$/.test(String(c).trim())))))foot.unshift(lb(o,14));else if(o.scale==='ach'&&E.some(e=>e.t==='table'&&e.rows.some(r=>r.some(c=>/^[■□▲△○]$/.test(String(c).trim())))))foot.unshift(lb(o,17));
- if(leadY){R(0,leadY,W,60,ac);T('lead',N(sl.lead),MX,leadY+3,W-2*MX,54,28,{color:'#fff',wt:600,al:'center',va:'mid',min:18,lh:1.18})}
+ if(leadY){const cr=o.bar==='cream',c1=cr?INK:'#ffffff',two=!!sl.lead2;R(0,leadY,W,two?86:60,cr?'#fff6c9':ac);T('lead',N(sl.lead),MX,leadY+3,W-2*MX,two?48:54,28,{color:c1,wt:600,al:'center',va:'mid',min:18,lh:1.18});if(two)T('lead',N(sl.lead2),MX,leadY+50,W-2*MX,32,20,{color:cr?GR:'#dfe6f2',al:'center',va:'mid',min:14})}
  L(MX,1016,W-MX,1016,LN,1);T('note',foot.join('　'),MX,1022,w===W-2*MX&&!o.secret?W-2*MX:W-2*MX-(o.secret?280:0),46,18,{color:GR,min:13,lh:1.25});if(o.secret)T('meta','社外秘',W-MX-200,1022,200,30,20,{al:'right',color:ac,wt:600});
  return{E,warn}}
 
